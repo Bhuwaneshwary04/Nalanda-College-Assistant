@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nalanda College | Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", sans-serif;
+            background: #f5f6fb;
+            color: #202944;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            flex-shrink: 0;
+            padding: 28px 19px;
+            background: #171d40;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px;
+            margin-bottom: 48px;
+        }
+
+        .logo {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #9384ff, #6454d9);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 750;
+        }
+
+        .brand-subtitle {
+            font-size: 10px;
+            color: #aeb3d1;
+            letter-spacing: 1px;
+            margin-top: 3px;
+        }
+
+        .nav-heading {
+            color: #898eae;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin-bottom: 14px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            border-radius: 9px;
+            margin-bottom: 7px;
+            color: #c6c9df;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .nav-item.active {
+            color: white;
+            background: linear-gradient(100deg, #6559d4, #7669e6);
+        }
+
+        .nav-icon {
+            width: 21px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 17px 12px 0;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            color: #aeb3d1;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 38px;
+        }
+
+        .page-heading {
+            font-size: 23px;
+            font-weight: 750;
+            color: #202944;
+        }
+
+        .page-subheading {
+            color: #9298ab;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .profile-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .profile-info {
+            text-align: right;
+        }
+
+        .profile-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #303954;
+        }
+
+        .profile-role {
+            font-size: 11px;
+            color: #9298ab;
+            margin-top: 4px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: #e9e7ff;
+            color: #695bd8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            font-weight: 750;
+        }
+
+        .logout-form {
+            margin-left: 5px;
+        }
+
+        .logout-button {
+            padding: 10px 15px;
+            border: 1px solid #f0d9dc;
+            border-radius: 8px;
+            background: #fff5f5;
+            color: #c94a55;
+            font-size: 12px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .logout-button:hover {
+            background: #ffe7e8;
+        }
+
+        /* WELCOME BANNER */
+
+        .welcome-banner {
+            position: relative;
+            overflow: hidden;
+            padding: 35px 38px;
+            border-radius: 17px;
+            color: white;
+            background: linear-gradient(115deg, #282960, #6357cf);
+            margin-bottom: 34px;
+        }
+
+        .welcome-banner::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border: 1px solid rgba(255,255,255,0.13);
+            border-radius: 50%;
+            right: -75px;
+            top: -110px;
+        }
+
+        .welcome-banner h1 {
+            font-size: 27px;
+            letter-spacing: -0.8px;
+            margin-bottom: 11px;
+        }
+
+        .welcome-banner p {
+            max-width: 500px;
+            color: #dedcff;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .welcome-label {
+            display: inline-block;
+            color: #dedaff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            margin-bottom: 14px;
+        }
+
+        /* SECTION */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 19px;
+        }
+
+        .section-heading h2 {
+            font-size: 17px;
+            color: #29334e;
+        }
+
+        .section-heading span {
+            color: #999fb0;
+            font-size: 11px;
+        }
+
+        /* OVERVIEW CARDS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            padding: 22px 19px;
+            background: white;
+            border: 1px solid #eceef5;
+            border-radius: 13px;
+            min-width: 0;
+        }
+
+        .stat-icon {
+            width: 39px;
+            height: 39px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            font-size: 18px;
+            margin-bottom: 17px;
+        }
+
+        .purple {
+            background: #efedff;
+            color: #695bd8;
+        }
+
+        .blue {
+            background: #e9f2ff;
+            color: #4282db;
+        }
+
+        .orange {
+            background: #fff1e6;
+            color: #e58a41;
+        }
+
+        .green {
+            background: #e7f8ef;
+            color: #3ca778;
+        }
+
+        .stat-number {
+            font-size: 25px;
+            font-weight: 750;
+            color: #222c48;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #9298ab;
+            margin-top: 5px;
+        }
+
+        /* MODULE CARDS */
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .module-card {
+            padding: 21px;
+            background: white;
+            border: 1px solid #eceef5;
+            border-radius: 13px;
+        }
+
+        .module-icon {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .module-card h3 {
+            font-size: 13px;
+            color: #303954;
+            margin-bottom: 8px;
+        }
+
+        .module-card p {
+            font-size: 11px;
+            color: #9298ab;
+            line-height: 1.7;
+        }
+
+        .coming-soon {
+            display: inline-block;
+            margin-top: 13px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #f1efff;
+            color: #695bd8;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        /* FLASH MESSAGES */
+
+        .flash-message {
+            margin-bottom: 20px;
+            padding: 12px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .flash-success {
+            background: #eafaf1;
+            color: #18784d;
+        }
+
+        .flash-warning,
+        .flash-danger {
+            background: #fff0f1;
+            color: #a52d37;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            margin-top: 38px;
+            padding-top: 18px;
+            border-top: 1px solid #e9ebf2;
+            color: #a0a5b4;
+            text-align: center;
+            font-size: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .module-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .main-content {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 17px;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .nav-heading,
+            .nav-item,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-wrap: wrap;
+                margin-bottom: 25px;
+            }
+
+            .profile-area {
+                flex-wrap: wrap;
+            }
+
+            .welcome-banner {
+                padding: 28px 23px;
+            }
+
+            .welcome-banner h1 {
+                font-size: 23px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 18px;
+            }
+
+            .stats-grid,
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-info {
+                display: none;
+            }
+
+            .logout-button {
+                padding: 9px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">E</div>
+
+            <div>
+                <div class="brand-name">Nalanda College</div>
+                <div class="brand-subtitle">Admin Portal</div>
+            </div>
+        </div>
+
+        <div class="nav-heading">MAIN MENU</div>
+
+        <a href="{{ url_for('admin.dashboard') }}"
+           class="nav-item active">
+            <span class="nav-icon">▦</span>
+            Dashboard
+        </a>
+        <a href="{{ url_for('admin.manage_faqs') }}"
+        class="nav-item">
+         <span class="nav-icon">▤</span>
+         FAQ Management
+        </a>
+
+        <a href="{{ url_for('admin.manage_unanswered_questions') }}"
+           class="nav-item">
+            <span class="nav-icon">◉</span>
+            Unanswered Questions
+        </a>
+
+        <a class="nav-item"
+           style="text-decoration:none;"
+           href="{{ url_for('admin.manage_feedback') }}">
+            <span class="nav-icon">☆</span>
+            Feedback
+        </a>
+
+        <a class="nav-item"
+           style="text-decoration:none;"
+           href="{{ url_for('admin.manage_enquiries') }}">
+            <span class="nav-icon">✉</span>
+            Student Enquiries
+        </a>
+
+        <div class="sidebar-bottom">
+            Smart Campus Assistant<br>
+            Nalanda College Administration System
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <h2 class="page-heading">Dashboard Overview</h2>
+                <p class="page-subheading">
+                    Welcome to your administration workspace.
+                </p>
+            </div>
+
+            <div class="profile-area">
+
+                <div class="profile-info">
+                    <div class="profile-name">
+                        {{ current_user.username }}
+                    </div>
+                    <div class="profile-role">Administrator</div>
+                </div>
+
+                <div class="avatar">
+                    {{ current_user.username[0]|upper }}
+                </div>
+
+                <!-- LOGOUT BUTTON -->
+                <form method="POST"
+                      action="{{ url_for('admin.logout') }}"
+                      class="logout-form">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit" class="logout-button">
+                        ↪ Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner">
+
+            <div class="welcome-label">
+                Nalanda College ADMINISTRATION
+            </div>
+
+            <h1>
+                Welcome back, {{ current_user.username }}!
+            </h1>
+
+            <p>
+                Manage college information, monitor student interactions
+                and maintain your chatbot knowledge base from one
+                centralized workspace.
+            </p>
+
+        </section>
+
+
+        <!-- OVERVIEW -->
+        <div class="section-heading">
+
+            <h2>System Overview</h2>
+
+            <span>Current system statistics</span>
+
+        </div>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">▤</div>
+                <div class="stat-number">{{ faq_count }}</div>
+                <div class="stat-label">Total FAQs</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">◉</div>
+                <div class="stat-number">{{ session_count }}</div>
+                <div class="stat-label">Chat Sessions</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">✉</div>
+                <div class="stat-number">{{ enquiry_count }}</div>
+                <div class="stat-label">Student Enquiries</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">☆</div>
+                <div class="stat-number">{{ feedback_count }}</div>
+                <div class="stat-label">Feedback Received</div>
+            </div>
+
+        </section>
+
+
+        <!-- MODULES -->
+        <div class="section-heading">
+
+            <h2>Admin Modules</h2>
+
+            <span>Manage your Nalanda College system</span>
+
+        </div>
+
+
+        <section class="module-grid">
+
+            <a class="module-card" style="display:block; text-decoration:none; color:inherit; cursor:pointer;" href="{{ url_for('admin.manage_faqs') }}">
+<div class="module-icon">📚</div>
+                <h3>FAQ Management</h3>
+                <p>
+                    Add, edit, view and delete frequently
+                    asked college-related questions.
+                </p>
+<span class="coming-soon">Open Module →</span>
+</a>
+
+            <a class="module-card" style="display:block; text-decoration:none; color:inherit; cursor:pointer;" href="{{ url_for('admin.manage_unanswered_questions') }}">
+<div class="module-icon">💬</div>
+                <h3>Unanswered Questions</h3>
+                <p>
+                    Review questions that the chatbot
+                    could not answer.
+                </p>
+<span class="coming-soon">Open Module →</span>
+</a>
+
+            <a class="module-card" style="display:block; text-decoration:none; color:inherit; cursor:pointer;" href="{{ url_for('admin.manage_feedback') }}">
+<div class="module-icon">⭐</div>
+                <h3>Feedback Management</h3>
+                <p>
+                    View student ratings and comments
+                    about chatbot responses.
+                </p>
+<span class="coming-soon">Open Module →</span>
+</a>
+
+            <a class="module-card" style="display:block; text-decoration:none; color:inherit; cursor:pointer;" href="{{ url_for('admin.manage_enquiries') }}">
+<div class="module-icon">📩</div>
+                <h3>Student Enquiries</h3>
+                <p>
+                    View and manage student enquiries
+                    submitted through Nalanda College.
+                </p>
+<span class="coming-soon">Open Module →</span>
+</a>
+
+            
+
+        </section>
+
+
+        <footer class="footer">
+            © 2026 Nalanda College Admin Portal. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

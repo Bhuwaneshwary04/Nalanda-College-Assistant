@@ -1,0 +1,107 @@
+{% extends "admin/management_base.html" %}
+
+{% block title %}Student Enquiry Management{% endblock %}
+
+{% block content %}
+
+<h1>Student Enquiries</h1>
+
+<p class="subtitle">
+    View and manage student enquiries.
+    Total enquiries: {{ enquiries|length }}
+</p>
+
+<div class="table-card">
+
+{% if enquiries %}
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Student Details</th>
+            <th>Enquiry</th>
+            <th>Submitted At (IST)</th>
+            <th>Status</th>
+            <th>Handled By</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for item in enquiries %}
+
+        <tr>
+            <td>{{ item.enquiry_id }}</td>
+
+            <td>
+                <strong>{{ item.user.full_name }}</strong>
+                <br>{{ item.user.email }}
+                <br>{{ item.user.phone }}
+            </td>
+
+            <td>
+                <strong>{{ item.subject }}</strong>
+                <br>{{ item.message }}
+            </td>
+
+            <td>
+                {{ item.created_at | ist_datetime }}
+            </td>
+
+            <td>
+                <span class="status {{ item.status|lower|replace(' ', '-') }}">
+                    {{ item.status }}
+                </span>
+            </td>
+
+            <td>
+                {{ item.handled_by.username
+                   if item.handled_by else 'Not assigned' }}
+            </td>
+
+            <td>
+
+                <form method="POST"
+                      action="{{ url_for('admin.update_enquiry_status',
+                                         enquiry_id=item.enquiry_id) }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <select name="status" aria-label="Enquiry status">
+
+                    {% for status in ['Pending', 'In Progress', 'Resolved'] %}
+
+                        <option value="{{ status }}"
+                            {% if item.status == status %}selected{% endif %}>
+                            {{ status }}
+                        </option>
+
+                    {% endfor %}
+
+                    </select>
+
+                    <button type="submit">Update</button>
+
+                </form>
+
+            </td>
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+</table>
+
+{% else %}
+
+<div class="empty">No student enquiries received yet.</div>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

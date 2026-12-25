@@ -1,0 +1,302 @@
+[
+    {
+        "question": "What is the admission process?",
+        "question_variants": "How can I apply for admission?\nAdmission process",
+        "answer": "[Demonstration data] Students must complete the application form, submit required documents, satisfy eligibility criteria and complete admission verification.",
+        "category": "Admissions"
+    },
+    {
+        "question": "What documents are required for admission?",
+        "question_variants": "Which documents should I submit?\nAdmission documents",
+        "answer": "[Demonstration data] Students must submit academic marksheets, leaving certificate, identity proof, photographs and applicable entrance examination documents.",
+        "category": "Admissions"
+    },
+    {
+        "question": "What is the eligibility for MCA?",
+        "question_variants": "Who can apply for MCA?\nMCA admission requirements",
+        "answer": "[Demonstration data] Applicants must hold an eligible bachelor's degree and satisfy the applicable mathematics and entrance examination requirements.",
+        "category": "Admissions"
+    },
+    {
+        "question": "What is the eligibility for MBA?",
+        "question_variants": "Who can apply for MBA?\nMBA admission requirements",
+        "answer": "[Demonstration data] Applicants must hold a recognized bachelor's degree and satisfy the applicable entrance examination requirements.",
+        "category": "Admissions"
+    },
+    {
+        "question": "What is the eligibility for BTech?",
+        "question_variants": "Who can apply for BTech?\nBTech admission requirements",
+        "answer": "[Demonstration data] Applicants must complete Class 12 with the required science subjects and satisfy applicable entrance examination requirements.",
+        "category": "Admissions"
+    },
+    {
+        "question": "What is the eligibility for MTech?",
+        "question_variants": "Who can apply for MTech?\nMTech admission requirements",
+        "answer": "[Demonstration data] Applicants must hold a relevant engineering or technology degree and satisfy applicable admission requirements.",
+        "category": "Admissions"
+    },
+    {
+        "question": "Can I apply for admission online?",
+        "question_variants": "Is online admission available?\nOnline application process",
+        "answer": "[Demonstration data] Students can begin their application online and contact the admission department for document verification.",
+        "category": "Admissions"
+    },
+    {
+        "question": "Is an entrance examination required?",
+        "question_variants": "Do I need to take an entrance test?\nEntrance examination requirements",
+        "answer": "[Demonstration data] Entrance examination requirements depend on the selected course and applicable admission regulations.",
+        "category": "Admissions"
+    },
+    {
+        "question": "When do admissions start?",
+        "question_variants": "What is the admission opening date?\nAdmission schedule",
+        "answer": "[Demonstration data] Admissions generally begin before the academic year. Students should contact the admission department for the current schedule.",
+        "category": "Admissions"
+    },
+    {
+        "question": "How can I check my admission status?",
+        "question_variants": "How do I track my application?\nApplication status",
+        "answer": "[Demonstration data] Students can contact the admission department with their application reference number to check their admission status.",
+        "category": "Admissions"
+    },
+    {
+        "question": "What is the MBA fee?",
+        "question_variants": "How much does MBA cost?\nWhat is the MBA fee structure?",
+        "answer": "[Demonstration data] The annual MBA fee is Rs. 1,10,000.",
+        "category": "Fees"
+    },
+    {
+        "question": "What is the MCA fee?",
+        "question_variants": "How much does MCA cost?\nWhat is the MCA fee structure?",
+        "answer": "[Demonstration data] The annual MCA fee is Rs. 80,000.",
+        "category": "Fees"
+    },
+    {
+        "question": "What is the BTech fee?",
+        "question_variants": "How much does BTech cost?\nWhat is the BTech fee structure?",
+        "answer": "[Demonstration data] The annual BTech fee is Rs. 95,000.",
+        "category": "Fees"
+    },
+    {
+        "question": "What is the MTech fee?",
+        "question_variants": "How much does MTech cost?\nWhat is the MTech fee structure?",
+        "answer": "[Demonstration data] The annual MTech fee is Rs. 90,000.",
+        "category": "Fees"
+    },
+    {
+        "question": "What is the hostel fee?",
+        "question_variants": "How much does hostel accommodation cost?\nHostel fee structure",
+        "answer": "[Demonstration data] The annual hostel fee is Rs. 60,000.",
+        "category": "Fees"
+    },
+    {
+        "question": "Can I pay fees in installments?",
+        "question_variants": "Is installment payment available?\nCan college fees be paid in parts?",
+        "answer": "[Demonstration data] Students may request an installment payment facility from the accounts department, subject to approval.",
+        "category": "Fees"
+    },
+    {
+        "question": "Are scholarships available?",
+        "question_variants": "Does the college provide scholarships?\nScholarship facilities",
+        "answer": "[Demonstration data] Scholarships are available to eligible students, subject to applicable criteria and document verification.",
+        "category": "Fees"
+    },
+    {
+        "question": "How can I pay my college fees?",
+        "question_variants": "What are the fee payment methods?\nCollege fee payment process",
+        "answer": "[Demonstration data] Students can pay fees through approved online payment methods or the college accounts department.",
+        "category": "Fees"
+    },
+    {
+        "question": "What courses are offered?",
+        "question_variants": "Courses offered\nWhich programmes are available?",
+        "answer": "[Demonstration data] Nalanda College offers BTech, MTech, MBA and MCA programmes.",
+        "category": "Courses"
+    },
+    {
+        "question": "What is the duration of MCA?",
+        "question_variants": "How long is the MCA course?\nMCA course duration",
+        "answer": "[Demonstration data] The MCA programme has a duration of two years.",
+        "category": "Courses"
+    },
+    {
+        "question": "What is the duration of MBA?",
+        "question_variants": "How long is the MBA course?\nMBA course duration",
+        "answer": "[Demonstration data] The MBA programme has a duration of two years.",
+        "category": "Courses"
+    },
+    {
+        "question": "What is the duration of BTech?",
+        "question_variants": "How long is the BTech course?\nBTech course duration",
+        "answer": "[Demonstration data] The BTech programme has a duration of four years.",
+        "category": "Courses"
+    },
+    {
+        "question": "What is the duration of MTech?",
+        "question_variants": "How long is the MTech course?\nMTech course duration",
+        "answer": "[Demonstration data] The MTech programme has a duration of two years.",
+        "category": "Courses"
+    },
+    {
+        "question": "What subjects are taught in MCA?",
+        "question_variants": "What is the MCA syllabus?\nMCA curriculum",
+        "answer": "[Demonstration data] The MCA curriculum includes programming, databases, software engineering, web development, cloud computing and artificial intelligence.",
+        "category": "Courses"
+    },
+    {
+        "question": "What subjects are taught in MBA?",
+        "question_variants": "What is the MBA syllabus?\nMBA curriculum",
+        "answer": "[Demonstration data] The MBA curriculum includes marketing, finance, human resources, operations and business management.",
+        "category": "Courses"
+    },
+    {
+        "question": "Does the college provide practical training?",
+        "question_variants": "Are practical sessions conducted?\nPractical learning facilities",
+        "answer": "[Demonstration data] Students participate in laboratory sessions, practical assignments, workshops and academic projects.",
+        "category": "Courses"
+    },
+    {
+        "question": "Does the college provide placements?",
+        "question_variants": "Placements\nIs placement assistance available?",
+        "answer": "[Demonstration data] The training and placement department provides career guidance, recruitment assistance and placement preparation.",
+        "category": "Placements"
+    },
+    {
+        "question": "Are internship opportunities available?",
+        "question_variants": "Does the college provide internships?\nStudent internship opportunities",
+        "answer": "[Demonstration data] Students receive assistance in identifying internship opportunities relevant to their academic programmes.",
+        "category": "Placements"
+    },
+    {
+        "question": "Does the college provide placement training?",
+        "question_variants": "Is recruitment preparation available?\nPlacement preparation training",
+        "answer": "[Demonstration data] Placement training includes aptitude preparation, communication skills, technical assessments and mock interviews.",
+        "category": "Placements"
+    },
+    {
+        "question": "Which companies visit the college?",
+        "question_variants": "Who are the campus recruiters?\nCampus recruitment companies",
+        "answer": "[Demonstration data] The demonstration placement programme includes opportunities in software development, IT services, consulting and management. Actual recruiter information is not available.",
+        "category": "Placements"
+    },
+    {
+        "question": "Does the college provide resume guidance?",
+        "question_variants": "Can students get CV preparation help?\nResume preparation assistance",
+        "answer": "[Demonstration data] The placement department assists students with resume preparation and professional profile development.",
+        "category": "Placements"
+    },
+    {
+        "question": "Are industrial visits organized?",
+        "question_variants": "Does the college conduct industry visits?\nIndustrial visit opportunities",
+        "answer": "[Demonstration data] Industrial visits are organized to help students understand professional environments and practical industry applications.",
+        "category": "Placements"
+    },
+    {
+        "question": "Where can I find the exam timetable?",
+        "question_variants": "Exam timetable\nWhere is the examination schedule?",
+        "answer": "[Demonstration data] Students can obtain the examination timetable from the examination department or official academic notice board.",
+        "category": "Examinations"
+    },
+    {
+        "question": "How can I get my hall ticket?",
+        "question_variants": "Where can I collect my admit card?\nExamination hall ticket",
+        "answer": "[Demonstration data] Eligible students can obtain their hall tickets through the examination department before examinations.",
+        "category": "Examinations"
+    },
+    {
+        "question": "How can I check my exam results?",
+        "question_variants": "Where are examination results published?\nExamination result process",
+        "answer": "[Demonstration data] Students can check their results through the designated result portal or contact the examination department.",
+        "category": "Examinations"
+    },
+    {
+        "question": "What is the attendance requirement?",
+        "question_variants": "How much attendance is compulsory?\nMinimum attendance criteria",
+        "answer": "[Demonstration data] The demonstration college requires students to maintain at least 75 percent attendance, subject to applicable academic regulations.",
+        "category": "Examinations"
+    },
+    {
+        "question": "Are internal examinations conducted?",
+        "question_variants": "Does the college conduct internal assessments?\nInternal examination process",
+        "answer": "[Demonstration data] Internal assessments include written examinations, assignments, practical work and academic activities.",
+        "category": "Examinations"
+    },
+    {
+        "question": "How can I apply for revaluation?",
+        "question_variants": "Can I request paper rechecking?\nAnswer sheet revaluation process",
+        "answer": "[Demonstration data] Students can submit a revaluation request through the examination department within the applicable deadline.",
+        "category": "Examinations"
+    },
+    {
+        "question": "Is hostel available?",
+        "question_variants": "Does the college provide hostel facilities?\nAre hostel facilities available?",
+        "answer": "[Demonstration data] The college provides hostel facilities for students, subject to room availability.",
+        "category": "Hostel"
+    },
+    {
+        "question": "How can I apply for hostel accommodation?",
+        "question_variants": "What is the hostel admission process?\nHostel application procedure",
+        "answer": "[Demonstration data] Students must submit a hostel application form and complete the required verification and payment process.",
+        "category": "Hostel"
+    },
+    {
+        "question": "Is mess facility available?",
+        "question_variants": "Does the hostel provide meals?\nHostel food facilities",
+        "answer": "[Demonstration data] The hostel provides a mess facility offering regular meals to residents.",
+        "category": "Hostel"
+    },
+    {
+        "question": "Is WiFi available in the hostel?",
+        "question_variants": "Does the hostel provide internet?\nHostel internet facilities",
+        "answer": "[Demonstration data] Internet connectivity is available in designated hostel areas.",
+        "category": "Hostel"
+    },
+    {
+        "question": "Are separate hostels available for boys and girls?",
+        "question_variants": "Does the college have separate student hostels?\nBoys and girls hostel facilities",
+        "answer": "[Demonstration data] Separate hostel accommodation is available for boys and girls, subject to availability.",
+        "category": "Hostel"
+    },
+    {
+        "question": "What facilities are provided in hostel rooms?",
+        "question_variants": "What amenities are available in hostel rooms?\nHostel room amenities",
+        "answer": "[Demonstration data] Hostel rooms include basic furniture, beds, study tables, storage facilities and access to common amenities.",
+        "category": "Hostel"
+    },
+    {
+        "question": "Is library available?",
+        "question_variants": "Does the college have a library?\nLibrary facilities",
+        "answer": "[Demonstration data] The college provides a library with academic books, reference materials and digital learning resources.",
+        "category": "General"
+    },
+    {
+        "question": "Are computer labs available?",
+        "question_variants": "Does the college have computer laboratories?\nComputer lab facilities",
+        "answer": "[Demonstration data] Computer laboratories are available for programming, practical sessions and project development.",
+        "category": "General"
+    },
+    {
+        "question": "Is transport available?",
+        "question_variants": "Does the college provide bus facilities?\nCollege transport facilities",
+        "answer": "[Demonstration data] College transport is available on designated routes, subject to availability.",
+        "category": "General"
+    },
+    {
+        "question": "What are the college timings?",
+        "question_variants": "What are the college working hours?\nCollege opening and closing time",
+        "answer": "[Demonstration data] The regular college timings are 9:00 AM to 4:00 PM.",
+        "category": "General"
+    },
+    {
+        "question": "Are sports facilities available?",
+        "question_variants": "Does the college provide sports activities?\nCollege sports facilities",
+        "answer": "[Demonstration data] The college encourages indoor and outdoor sports, fitness activities and student participation in competitions.",
+        "category": "General"
+    },
+    {
+        "question": "How can I contact the college?",
+        "question_variants": "How do I contact the college administration?\nCollege contact information",
+        "answer": "[Demonstration data] Students can use the enquiry form on this website to contact the college administration. No real phone number or email address is provided in this demonstration.",
+        "category": "General"
+    }
+]

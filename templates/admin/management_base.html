@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>{% block title %}Admin Management{% endblock %}</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f3fa;
+    color: #292442;
+}
+
+header {
+    background: linear-gradient(120deg, #30265e, #7650c4);
+    color: white;
+    padding: 24px 5%;
+}
+
+header h2 {
+    margin: 0 0 15px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    background: #ffffff20;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    background: #ffffff40;
+}
+
+main {
+    width: 94%;
+    max-width: 1450px;
+    margin: 30px auto;
+}
+
+h1 {
+    color: #493582;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #77748b;
+    margin-bottom: 24px;
+}
+
+.table-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 5px 20px #30265e12;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    text-align: left;
+    padding: 16px 12px;
+    border-bottom: 1px solid #eeeaf5;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: #eee8fa;
+    color: #493582;
+    white-space: nowrap;
+}
+
+td {
+    line-height: 1.6;
+}
+
+.stars {
+    color: #d99b17;
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.pending {
+    background: #fff1d5;
+    color: #946000;
+}
+
+.in-progress {
+    background: #e6edff;
+    color: #3659a8;
+}
+
+.resolved {
+    background: #e3f7eb;
+    color: #197447;
+}
+
+select, button {
+    padding: 9px 12px;
+    border-radius: 7px;
+    font: inherit;
+}
+
+select {
+    border: 1px solid #d9d2eb;
+    background: white;
+    margin: 5px 0;
+}
+
+button {
+    border: none;
+    background: #7048bd;
+    color: white;
+    cursor: pointer;
+}
+
+.flash {
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.success {
+    background: #e6f8ed;
+    color: #197447;
+}
+
+.danger {
+    background: #fff0f1;
+    color: #a52d37;
+}
+
+.empty {
+    text-align: center;
+    padding: 40px;
+    color: #77748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Nalanda College | Admin Panel</h2>
+
+    <nav>
+        <a href="{{ url_for('admin.dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('admin.manage_faqs') }}">
+            Manage FAQs
+        </a>
+
+        <a href="{{ url_for('admin.manage_feedback') }}">
+            Feedback
+        </a>
+
+        <a href="{{ url_for('admin.manage_enquiries') }}">
+            Student Enquiries
+        </a>
+    </nav>
+</header>
+
+<main>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="flash {{ category }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+</main>
+
+</body>
+</html>

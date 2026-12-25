@@ -1,0 +1,69 @@
+{% extends "admin/management_base.html" %}
+
+{% block title %}Feedback Management{% endblock %}
+
+{% block content %}
+
+<h1>Feedback Management</h1>
+
+<p class="subtitle">
+    View student ratings and comments about chatbot responses.
+    Total feedback: {{ records|length }}
+</p>
+
+<div class="table-card">
+
+{% if records %}
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Chatbot Response</th>
+            <th>Rating</th>
+            <th>Comment</th>
+            <th>Submitted At (IST)</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for item in records %}
+
+        <tr>
+            <td>{{ item.feedback_id }}</td>
+
+            <td>
+                {{ item.message.message_text
+                   if item.message else 'Unavailable' }}
+            </td>
+
+            <td>
+                <span class="stars">
+                    {{ '★' * item.rating }}{{ '☆' * (5 - item.rating) }}
+                </span>
+                <br>
+                {{ item.rating }}/5
+            </td>
+
+            <td>{{ item.comment or 'No comment' }}</td>
+
+            <td>
+                {{ item.submitted_at | ist_datetime }}
+            </td>
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+</table>
+
+{% else %}
+
+<div class="empty">No feedback received yet.</div>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

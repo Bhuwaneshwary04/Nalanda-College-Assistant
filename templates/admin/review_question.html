@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nalanda College | Review Question</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", sans-serif;
+            background: #f5f6fb;
+            color: #202944;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 22px;
+            color: #695bd8;
+            font-size: 13px;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #eceef5;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(30, 40, 80, 0.04);
+        }
+
+        h1 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #9298ab;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .original-question {
+            padding: 18px;
+            background: #f5f4ff;
+            border-left: 4px solid #695bd8;
+            border-radius: 8px;
+            margin-bottom: 28px;
+        }
+
+        .original-question h3 {
+            font-size: 12px;
+            color: #695bd8;
+            margin-bottom: 9px;
+        }
+
+        .original-question p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #303954;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dfe2ec;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #303954;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #695bd8;
+            box-shadow: 0 0 0 3px rgba(105, 91, 216, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+            line-height: 1.6;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: #9298ab;
+            margin-top: 7px;
+        }
+
+        .flash-message {
+            padding: 12px 15px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .flash-danger {
+            background: #fff0f1;
+            color: #a52d37;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .save-button {
+            padding: 12px 20px;
+            background: #695bd8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .save-button:hover {
+            background: #5547c2;
+        }
+
+        .cancel-button {
+            padding: 12px 20px;
+            background: #f0f1f6;
+            color: #555e77;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 15px auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{{ url_for('admin.manage_unanswered_questions') }}"
+       class="back-link">
+        ← Back to Unanswered Questions
+    </a>
+
+    <div class="card">
+
+        <h1>Review Student Question</h1>
+
+        <p class="subtitle">
+            Add an appropriate answer to the college FAQ database.
+        </p>
+
+        <!-- ORIGINAL QUESTION -->
+        <div class="original-question">
+
+            <h3>STUDENT'S ORIGINAL QUESTION</h3>
+
+            <p>
+                {{ unanswered.message.message_text }}
+            </p>
+
+        </div>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- REVIEW FORM -->
+        <form method="POST">
+
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+
+                {{ form.question.label }}
+
+                {{ form.question(placeholder="Enter the FAQ question") }}
+
+            </div>
+
+            <div class="form-group">
+
+                {{ form.question_variants.label }}
+
+                {{ form.question_variants(
+                    placeholder="Enter alternative ways students may ask this question, one per line"
+                ) }}
+
+                <p class="hint">
+                    Add alternative phrasings to help the chatbot recognize
+                    different ways of asking the same question.
+                </p>
+
+            </div>
+
+            <div class="form-group">
+
+                {{ form.answer.label }}
+
+                {{ form.answer(
+                    placeholder="Write the correct answer for students..."
+                ) }}
+
+            </div>
+
+            <div class="form-group">
+
+                {{ form.category.label }}
+
+                {{ form.category() }}
+
+            </div>
+
+            <div class="actions">
+
+                <button type="submit" class="save-button">
+                    Save Answer & Resolve
+                </button>
+
+                <a href="{{ url_for('admin.manage_unanswered_questions') }}"
+                   class="cancel-button">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

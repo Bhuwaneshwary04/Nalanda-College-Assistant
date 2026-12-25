@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Nalanda College | EduBot</title>
+
+    <meta name="description"
+          content="Intelligent College Enquiry Assistant">
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Icons -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Homepage CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/home.css') }}">
+
+    <!-- Enquiry Card Button Styling -->
+
+    <style>
+        button.category-card {
+            width: 100%;
+            font: inherit;
+            color: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        button.category-card:focus-visible {
+            outline: 3px solid #7651ce;
+            outline-offset: 3px;
+        }
+
+        button.category-card .category-title {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        button.category-card .category-description {
+            display: block;
+            font-size: 12px;
+            color: #687086;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION BAR ================= -->
+
+    <header class="site-header">
+
+        <div class="navbar container">
+
+            <a class="brand" href="{{ url_for('index') }}">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+
+                <div class="brand-text">
+                    <h2>Nalanda College</h2>
+                    <span>Intelligent Enquiry Assistant</span>
+                </div>
+
+            </a>
+
+            <nav class="nav" id="nav">
+
+                <a href="#home" class="active">Home</a>
+
+                <a href="#about">About</a>
+
+                <a href="#how-it-works">How It Works</a>
+
+                <a href="#chatShell">Chat with EduBot</a>
+
+                <a href="{{ url_for('chatbot.submit_enquiry') }}">
+                    Submit Enquiry
+                </a>
+
+
+                <a href="{{ url_for('admin.login') }}"
+                   class="admin-btn">
+
+                    <i class="fa-solid fa-user-shield"></i>
+                    Admin Login
+
+                </a>
+
+            </nav>
+
+            <button class="menu-btn"
+                    type="button"
+                    aria-label="Open menu"
+                    aria-expanded="false"
+                    aria-controls="nav">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN HERO SECTION ================= -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="container hero-grid">
+
+                <!-- LEFT SIDE -->
+
+                <div class="hero-content">
+
+                    <div class="hero-label">
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                        YOUR INTELLIGENT CAMPUS ASSISTANT
+
+                    </div>
+
+                    <h1>
+                        Your College.
+                        <br>
+                        Your Questions.
+                        <br>
+                        <span>One Smart Assistant.</span>
+                    </h1>
+
+                    <p class="hero-description">
+
+                        Welcome to EduBot, your intelligent
+                        college enquiry assistant. Get quick
+                        answers to your questions about admissions,
+                        courses, fees, campus facilities and more.
+
+                    </p>
+
+
+                    <!-- ================= CLICKABLE ENQUIRY CARDS ================= -->
+
+                    <div class="category-grid">
+
+                        <!-- Admissions and Courses -->
+
+                        <button type="button"
+                                class="category-card"
+                                data-question="Courses offered">
+
+                            <span class="category-icon">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </span>
+
+                            <span>
+
+                                <span class="category-title">
+                                    Admissions &amp; Courses
+                                </span>
+
+                                <span class="category-description">
+                                    Explore academic opportunities
+                                </span>
+
+                            </span>
+
+                        </button>
+
+
+                        <!-- Fees and Scholarships -->
+
+                        <button type="button"
+                                class="category-card"
+                                data-question="What is the fee structure?">
+
+                            <span class="category-icon">
+                                <i class="fa-solid fa-wallet"></i>
+                            </span>
+
+                            <span>
+
+                                <span class="category-title">
+                                    Fees &amp; Scholarships
+                                </span>
+
+                                <span class="category-description">
+                                    Understand financial details
+                                </span>
+
+                            </span>
+
+                        </button>
+
+
+                        <!-- Campus Facilities -->
+
+                        <button type="button"
+                                class="category-card"
+                                data-question="Tell me about campus facilities">
+
+                            <span class="category-icon">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </span>
+
+                            <span>
+
+                                <span class="category-title">
+                                    Campus Facilities
+                                </span>
+
+                                <span class="category-description">
+                                    Discover campus resources
+                                </span>
+
+                            </span>
+
+                        </button>
+
+
+                        <!-- Career and Placements -->
+
+                        <button type="button"
+                                class="category-card"
+                                data-question="Tell me about placements">
+
+                            <span class="category-icon">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </span>
+
+                            <span>
+
+                                <span class="category-title">
+                                    Career &amp; Placements
+                                </span>
+
+                                <span class="category-description">
+                                    Explore career opportunities
+                                </span>
+
+                            </span>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- CALL TO ACTION -->
+
+                    <div class="hero-actions">
+
+                        <a href="#chatShell" class="primary-btn">
+
+                            <i class="fa-solid fa-comment-dots"></i>
+
+                            Ask EduBot Now
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                        <a href="#how-it-works"
+                           class="secondary-btn">
+
+                            How It Works
+
+                        </a>
+
+                    </div>
+
+                    <div class="hero-note">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        Easy to use
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        No registration required
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= RIGHT SIDE: CHATBOT ================= -->
+
+                <section class="chat-shell"
+                         id="chatShell"
+                         aria-label="Chat with EduBot">
+
+                    <!-- CHATBOT HEADER -->
+
+                    <div class="chat-head">
+
+                        <div class="bot-profile">
+
+                            <div class="bot-avatar">
+
+                                <i class="fa-solid fa-robot"></i>
+
+                            </div>
+
+                            <div class="bot-details">
+
+                                <h2>EduBot</h2>
+
+                                <p>
+
+                                    <span class="online-dot"></span>
+
+                                    College Enquiry Assistant
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="chat-header-actions">
+
+                            <button type="button"
+                                    class="expand-chat-btn"
+                                    id="expandChatBtn"
+                                    title="Expand chatbot"
+                                    aria-label="Expand chatbot"
+                                    aria-pressed="false">
+
+                                <i class="fa-solid fa-expand"></i>
+
+                            </button>
+
+                            <button type="button"
+                                    class="new-chat-btn"
+                                    id="newChatBtn"
+                                    title="Start a new conversation"
+                                    aria-label="Start a new conversation">
+
+                                <i class="fa-solid fa-plus"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CHATBOT INFORMATION -->
+
+                    <div class="chat-info-bar">
+
+                        <span>
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                            College-related enquiries
+
+                        </span>
+
+                        <label class="nlp-switch">
+
+                            <input type="checkbox"
+                                   id="nlpToggle">
+
+                            Show NLP details
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- CHAT MESSAGES -->
+
+                    <div class="messages"
+                         id="messages"
+                         aria-live="polite">
+
+                    </div>
+
+
+                    <!-- QUESTION INPUT -->
+
+                    <div class="chat-input-area">
+
+                        <form class="chat-form"
+                              id="chatForm"
+                              autocomplete="off">
+
+                            <input type="text"
+                                   id="chatInput"
+                                   placeholder="Ask me anything about the college..."
+                                   aria-label="Your question"
+                                   maxlength="200"
+                                   required>
+
+                            <button class="send-btn"
+                                    type="submit"
+                                    aria-label="Send message">
+
+                                <i class="fa-solid fa-paper-plane"></i>
+
+                            </button>
+
+                        </form>
+
+                        <p class="chat-disclaimer">
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            Academic demonstration project. College information is illustrative and not official.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FEATURES SECTION ================= -->
+
+        <section class="features">
+
+            <div class="container features-grid">
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <h3>24/7 Assistance</h3>
+                        <p>Ask questions at your convenience.</p>
+                    </div>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                    <div>
+                        <h3>Intelligent NLP</h3>
+                        <p>Understands natural language questions.</p>
+                    </div>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+
+                    <div>
+                        <h3>Quick Responses</h3>
+                        <p>Get answers without unnecessary searching.</p>
+                    </div>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+
+                    <div>
+                        <h3>Easy Accessibility</h3>
+                        <p>Designed for multiple devices.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT SECTION ================= -->
+
+        <section class="about-section" id="about">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        ABOUT OUR ASSISTANT
+                    </span>
+
+                    <h2>Meet Your Digital Campus Companion</h2>
+
+                    <p>
+
+                        Making college information easier
+                        to access through intelligent technology.
+
+                    </p>
+
+                </div>
+
+                <div class="about-grid">
+
+                    <div class="about-illustration">
+
+                        <div class="illustration-circle">
+
+                            <i class="fa-solid fa-robot"></i>
+
+                        </div>
+
+                        <div class="floating-icon icon-one">
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                        </div>
+
+                        <div class="floating-icon icon-two">
+
+                            <i class="fa-solid fa-comment-dots"></i>
+
+                        </div>
+
+                        <div class="floating-icon icon-three">
+
+                            <i class="fa-solid fa-book-open"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="about-content">
+
+                        <h3>What is EduBot?</h3>
+
+                        <p>
+
+                            EduBot is an intelligent college enquiry
+                            assistant designed to simplify communication
+                            between students and the institution.
+
+                        </p>
+
+                        <p>
+
+                            It uses Natural Language Processing to
+                            understand student questions and identify
+                            relevant college information.
+
+                        </p>
+
+                        <div class="about-point">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Natural language interaction
+
+                        </div>
+
+                        <div class="about-point">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Frequently asked question assistance
+
+                        </div>
+
+                        <div class="about-point">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Simple and user-friendly interface
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HOW IT WORKS SECTION ================= -->
+
+        <section class="working-section" id="how-it-works">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        SIMPLE AND INTELLIGENT
+                    </span>
+
+                    <h2>How EduBot Works</h2>
+
+                    <p>
+                        Our intended question-to-answer workflow.
+                    </p>
+
+                </div>
+
+                <div class="working-grid">
+
+                    <!-- STEP 1 -->
+
+                    <div class="step-card">
+
+                        <span class="step-number">01</span>
+
+                        <div class="step-icon">
+
+                            <i class="fa-solid fa-keyboard"></i>
+
+                        </div>
+
+                        <h3>Ask a Question</h3>
+
+                        <p>
+
+                            Type your college-related question
+                            or select a suggested question.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- STEP 2 -->
+
+                    <div class="step-card">
+
+                        <span class="step-number">02</span>
+
+                        <div class="step-icon">
+
+                            <i class="fa-solid fa-brain"></i>
+
+                        </div>
+
+                        <h3>Understand</h3>
+
+                        <p>
+
+                            The NLP engine processes your
+                            question and identifies its meaning.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- STEP 3 -->
+
+                    <div class="step-card">
+
+                        <span class="step-number">03</span>
+
+                        <div class="step-icon">
+
+                            <i class="fa-solid fa-database"></i>
+
+                        </div>
+
+                        <h3>Find Information</h3>
+
+                        <p>
+
+                            The system identifies the most
+                            relevant available information.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- STEP 4 -->
+
+                    <div class="step-card">
+
+                        <span class="step-number">04</span>
+
+                        <div class="step-icon">
+
+                            <i class="fa-solid fa-comment-dots"></i>
+
+                        </div>
+
+                        <h3>Get an Answer</h3>
+
+                        <p>
+
+                            Receive a response directly
+                            in the chatbot interface.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FINAL CALL TO ACTION ================= -->
+
+        <section class="bottom-cta">
+
+            <div class="container">
+
+                <i class="fa-solid fa-robot"></i>
+
+                <h2>Have a question about Nalanda College?</h2>
+
+                <p>
+                    EduBot is here to help you.
+                </p>
+
+                <a href="#chatShell" class="cta-btn">
+
+                    Start a Conversation
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+                <div>
+
+                    <h3>Nalanda College</h3>
+
+                    <p>Intelligent College Enquiry Assistant</p>
+
+                </div>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="#home">Home</a>
+
+                <a href="#about">About</a>
+
+                <a href="#chatShell">Chatbot</a>
+
+                <a href="{{ url_for('admin.login') }}">
+                    Admin Login
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            &copy; 2026 Nalanda College Assistant.
+            MCA Capstone Project.
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= CHATBOT JAVASCRIPT ================= -->
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}">
+    </script>
+
+
+    <!-- ================= ENQUIRY CARD FUNCTIONALITY ================= -->
+
+    <script>
+
+        document.querySelectorAll(".category-card[data-question]")
+            .forEach(card => {
+
+                card.addEventListener("click", () => {
+
+                    const question = card.dataset.question;
+
+                    const chatInput =
+                        document.getElementById("chatInput");
+
+                    const chatForm =
+                        document.getElementById("chatForm");
+
+                    const chatShell =
+                        document.getElementById("chatShell");
+
+
+                    // Scroll to chatbot
+
+                    chatShell.scrollIntoView({
+                        behavior: "smooth",
+                        block: "nearest"
+                    });
+
+
+                    // Insert the selected question
+
+                    chatInput.value = question;
+
+
+                    // Automatically submit the question
+
+                    chatForm.requestSubmit();
+
+                });
+
+            });
+
+    </script>
+
+</body>
+
+</html>

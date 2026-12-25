@@ -1,0 +1,70 @@
+/* chat.css: styles for chat.html (load after style.css; uses its colour tokens) */
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.chat-page { padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(2rem, 5vw, 3.5rem); }
+.chat-intro { max-width: 820px; margin: 0 auto 1.2rem; }
+.chat-intro h1 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); margin-bottom: .3em; }
+.chat-intro p { margin: 0; }
+
+/* Chat window */
+.chat-shell {
+  max-width: 820px; margin-inline: auto;
+  height: min(72vh, 660px); min-height: 460px;
+  display: flex; flex-direction: column;
+  background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 18px 40px -22px rgba(20, 33, 61, .5);
+}
+.chat-head { display: flex; align-items: center; gap: .6rem; padding: .85rem 1.2rem; background: var(--ink); color: #fff; }
+.chat-head .dot { width: 10px; height: 10px; border-radius: 50%; background: #5FD38D; }
+.nlp-switch { margin-left: auto; display: flex; align-items: center; gap: .45rem; font-size: .85rem; cursor: pointer; }
+.nlp-switch input { accent-color: var(--saffron); width: 16px; height: 16px; }
+
+/* Messages */
+.messages { flex: 1; overflow-y: auto; padding: 1.2rem; display: flex; flex-direction: column; gap: .9rem; background: var(--paper); }
+.turn { display: flex; flex-direction: column; max-width: 85%; }
+.turn.bot { align-self: flex-start; align-items: flex-start; }
+.turn.user { align-self: flex-end; align-items: flex-end; }
+.bubble { margin: 0; padding: .7rem 1rem; border-radius: 14px; line-height: 1.5; white-space: pre-line; max-width: none; }
+.turn.bot .bubble { background: var(--white); border: 1px solid var(--line); color: var(--ink); border-bottom-left-radius: 4px; }
+.turn.user .bubble { background: var(--saffron); color: var(--ink); font-weight: 600; border-bottom-right-radius: 4px; }
+
+/* Typing indicator */
+.turn.typing .bubble { display: flex; gap: 5px; padding: .85rem 1rem; }
+.turn.typing .bubble span { width: 7px; height: 7px; border-radius: 50%; background: var(--slate); opacity: .5; animation: blink 1s infinite; }
+.turn.typing .bubble span:nth-child(2) { animation-delay: .15s; }
+.turn.typing .bubble span:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+/* Suggestion chips */
+.suggest { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .55rem; }
+.suggest button {
+  background: var(--white); color: var(--ink); border: 1px solid var(--ink); border-radius: 999px;
+  padding: .3rem .85rem; font: inherit; font-size: .88rem; cursor: pointer;
+}
+.suggest button:hover { background: var(--ink); color: #fff; }
+
+/* NLP details (hidden until the toggle is on) */
+.nlp-info {
+  display: none; margin: .4rem 0 0; padding: .55rem .75rem; max-width: 100%;
+  background: #EEF2FA; border-left: 3px solid var(--saffron); border-radius: 4px;
+  font: .78rem/1.5 ui-monospace, Consolas, monospace; color: var(--slate); white-space: pre-wrap;
+}
+.show-nlp .nlp-info { display: block; }
+
+/* Input row */
+.chat-form { display: flex; gap: .6rem; padding: .85rem 1rem; border-top: 1px solid var(--line); background: var(--white); }
+.chat-form input {
+  flex: 1; min-width: 0; padding: .75rem 1rem; font: inherit; color: var(--ink);
+  border: 2px solid var(--line); border-radius: 8px; background: var(--paper);
+}
+.chat-form input:focus { outline: none; border-color: var(--ink); }
+.chat-form .btn { cursor: pointer; }
+
+@media (max-width: 520px) {
+  .turn { max-width: 94%; }
+  .chat-shell { height: 78vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turn.typing .bubble span { animation: none; opacity: .6; }
+}
